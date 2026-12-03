@@ -2,884 +2,716 @@
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>БУНКЕР 36 // КАТАЛОГ ТОЧЕК ВОРОНЕЖА</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>БУНКЕР 36 // КАТАЛОГ ТОЧЕК СБОРА ВОРОНЕЖА</title>
 <style>
-  * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    -webkit-tap-highlight-color: transparent;
+  :root {
+    --bg: #0b0c0e;
+    --panel: rgba(20, 22, 26, 0.78);
+    --card: rgba(26, 29, 34, 0.82);
+    --border: rgba(255, 255, 255, 0.14);
+    --accent: #e5e7eb;
+    --muted: #9ca3af;
+    --danger: #ef4444;
   }
-
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
-    background-color: #0b0c0e;
-    /* Паттерн со знаками радиации на темно-графитовом фоне */
-    background-image: 
-      radial-gradient(circle at 50% 0%, rgba(45, 48, 54, 0.45) 0%, rgba(10, 11, 13, 0.96) 85%),
-      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='130' height='130' viewBox='0 0 130 130'%3E%3Cg transform='translate(65,65)' fill='%23ffffff' fill-opacity='0.04'%3E%3Ccircle cx='0' cy='0' r='8'/%3E%3Cpath d='M -13 -22.5 A 26 26 0 0 1 13 -22.5 L 6.5 -11.2 A 13 13 0 0 0 -6.5 -11.2 Z'/%3E%3Cpath d='M 26 0 A 26 26 0 0 1 13 22.5 L 6.5 11.2 A 13 13 0 0 0 13 0 Z'/%3E%3Cpath d='M -13 22.5 A 26 26 0 0 1 -26 0 L -13 0 A 13 13 0 0 0 -6.5 11.2 Z'/%3E%3Ccircle cx='0' cy='0' r='34' fill='none' stroke='%23ffffff' stroke-opacity='0.03' stroke-width='2'/%3E%3C/g%3E%3C/svg%3E");
-    background-attachment: fixed;
-    color: #e4e6eb;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--accent);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     min-height: 100vh;
-    padding-bottom: 40px;
+    background-image: radial-gradient(circle at 50% 0%, rgba(45,48,56,0.35), transparent 70%),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23ffffff' fill-opacity='0.045'%3E%3Ccircle cx='60' cy='60' r='6'/%3E%3Cpath d='M60 48 A12 12 0 0 1 70.39 54 L87.71 44 A32 32 0 0 0 32.29 44 L49.61 54 A12 12 0 0 1 60 48 Z'/%3E%3Cpath d='M70.39 66 A12 12 0 0 1 60 72 L60 92 A32 32 0 0 0 87.71 76 L70.39 66 Z'/%3E%3Cpath d='M49.61 66 L32.29 76 A32 32 0 0 0 60 92 L60 72 A12 12 0 0 1 49.61 66 Z'/%3E%3C/g%3E%3C/svg%3E");
   }
-
-  /* Полупрозрачная верхняя шапка */
-  .topbar {
+  header {
     position: sticky;
     top: 0;
     z-index: 100;
-    background: rgba(16, 18, 22, 0.72);
+    background: rgba(13, 14, 17, 0.88);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 12px 16px;
+    border-bottom: 1px solid var(--border);
+    padding: 10px 14px;
     display: flex;
     justify-content: space-between;
     align-items: center;
   }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .brand-badge {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    color: #ffffff;
-    font-weight: 800;
+  .logo-wrap { display: flex; align-items: center; gap: 8px; }
+  .logo-badge {
+    background: #f3f4f6;
+    color: #090a0c;
+    font-weight: 900;
     font-size: 13px;
-    letter-spacing: 1px;
-    padding: 4px 9px;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .brand-city {
-    color: #9ca3af;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-  }
-
-  .admin-btn {
-    background: rgba(30, 33, 40, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #d1d5db;
-    font-size: 12px;
-    font-weight: 600;
-    padding: 6px 12px;
-    cursor: pointer;
-    text-transform: uppercase;
+    padding: 4px 8px;
     letter-spacing: 0.5px;
-    transition: all 0.2s;
   }
-
-  .admin-btn.active {
-    background: rgba(230, 232, 236, 0.9);
-    color: #0b0c0e;
-    border-color: #ffffff;
-  }
-
-  .container {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 14px;
-  }
-
-  /* Полупрозрачная панель поиска и фильтров */
-  .controls-panel {
-    background: rgba(22, 25, 30, 0.62);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    padding: 12px;
-    margin-bottom: 14px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
-  }
-
-  .search-input {
-    width: 100%;
-    background: rgba(10, 11, 14, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    color: #f3f4f6;
-    font-size: 14px;
-    padding: 10px 12px;
-    margin-bottom: 10px;
-    outline: none;
-  }
-
-  .search-input::placeholder {
-    color: #7b828e;
-  }
-
-  .search-input:focus {
-    border-color: rgba(255, 255, 255, 0.45);
-    background: rgba(10, 11, 14, 0.85);
-  }
-
-  .filters {
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    padding-bottom: 2px;
-    scrollbar-width: none;
-  }
-  .filters::-webkit-scrollbar {
-    display: none;
-  }
-
-  .filter-btn {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #a1a8b3;
+  .logo-city { font-size: 12px; color: var(--muted); letter-spacing: 1px; }
+  .btn-admin {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 6px 10px;
     font-size: 12px;
     font-weight: 700;
-    padding: 7px 12px;
+    cursor: pointer;
+  }
+  .container { max-width: 680px; margin: 0 auto; padding: 12px; }
+  .controls {
+    background: var(--panel);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--border);
+    padding: 10px;
+    margin-bottom: 10px;
+  }
+  .search {
+    width: 100%;
+    background: rgba(0,0,0,0.45);
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 9px 12px;
+    font-size: 14px;
+    margin-bottom: 8px;
+    outline: none;
+  }
+  .filters { display: flex; gap: 6px; overflow-x: auto; }
+  .filter-btn {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 6px 10px;
+    font-size: 11px;
+    font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-    transition: all 0.2s;
   }
-
   .filter-btn.active {
-    background: rgba(235, 237, 240, 0.92);
+    background: #f3f4f6;
     color: #0b0c0e;
-    border-color: #ffffff;
+    border-color: #f3f4f6;
   }
-
-  .stats-bar {
+  .meta-bar {
     display: flex;
     justify-content: space-between;
     font-size: 11px;
-    color: #8b929e;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-bottom: 12px;
-    padding: 0 2px;
+    color: var(--muted);
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
   }
-
-  /* Полупрозрачная админ-панель */
-  .admin-panel {
-    display: none;
-    background: rgba(24, 27, 33, 0.78);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    padding: 14px;
-    margin-bottom: 16px;
-  }
-
-  .admin-panel.visible {
-    display: block;
-  }
-
-  .admin-title {
-    font-size: 13px;
-    font-weight: 800;
-    color: #ffffff;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    margin-bottom: 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-  }
-
-  .admin-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 12px;
-  }
-
-  .btn-steel {
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #e4e6eb;
-    font-size: 12px;
-    font-weight: 700;
-    padding: 8px 12px;
-    cursor: pointer;
-    text-transform: uppercase;
-  }
-
-  .btn-light {
-    background: rgba(235, 237, 240, 0.92);
-    border: 1px solid #ffffff;
-    color: #0b0c0e;
-    font-size: 12px;
-    font-weight: 800;
-    padding: 8px 12px;
-    cursor: pointer;
-    text-transform: uppercase;
-  }
-
-  .form-grid {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .form-input, .form-select, .form-textarea {
-    width: 100%;
-    background: rgba(10, 11, 14, 0.72);
-    border: 1px solid rgba(255, 255, 255, 0.16);
-    color: #f3f4f6;
-    font-size: 13px;
-    padding: 9px 10px;
-    outline: none;
-    font-family: inherit;
-  }
-
-  .form-textarea {
-    min-height: 64px;
-    resize: vertical;
-  }
-
-  /* Полупрозрачные карточки заведений */
-  .cards-list {
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
+  .list { display: flex; flex-direction: column; gap: 14px; }
   .card {
-    background: rgba(22, 25, 31, 0.62);
+    background: var(--card);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.11);
-    border-left: 3px solid rgba(255, 255, 255, 0.35);
+    border: 1px solid var(--border);
     overflow: hidden;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
   }
-
-  .card-cover {
-    position: relative;
+  .card-img-box {
     width: 100%;
-    height: 155px;
-    background: rgba(12, 14, 17, 0.7);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    height: 175px;
+    background: #121418;
+    position: relative;
     overflow: hidden;
+    border-bottom: 1px solid var(--border);
   }
-
-  .card-cover img {
+  .card-img-box img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    filter: grayscale(35%) contrast(1.1);
+    display: block;
+    filter: contrast(1.06);
   }
-
   .card-tag {
     position: absolute;
     top: 10px;
     left: 10px;
-    background: rgba(12, 13, 16, 0.78);
-    backdrop-filter: blur(6px);
-    -webkit-backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #e4e6eb;
-    font-size: 11px;
+    background: rgba(11, 12, 14, 0.85);
+    border: 1px solid var(--border);
+    color: #f3f4f6;
+    font-size: 10px;
     font-weight: 700;
-    padding: 4px 8px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
+    padding: 3px 7px;
+    letter-spacing: 0.5px;
   }
-
-  .card-body {
-    padding: 14px;
-  }
-
-  .card-title {
-    font-size: 18px;
-    font-weight: 800;
-    color: #ffffff;
-    text-transform: uppercase;
-    letter-spacing: 0.4px;
-    margin-bottom: 6px;
-  }
-
-  .card-address {
-    font-size: 13px;
-    color: #d1d5db;
-    background: rgba(10, 11, 14, 0.55);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    padding: 6px 10px;
-    margin-bottom: 10px;
+  .card-body { padding: 12px; }
+  .card-title { font-size: 17px; font-weight: 800; color: #fff; margin-bottom: 6px; }
+  .card-addr {
     display: inline-block;
+    background: rgba(0,0,0,0.45);
+    border: 1px solid var(--border);
+    color: #d1d5db;
+    font-size: 12px;
+    padding: 4px 8px;
+    margin-bottom: 8px;
   }
-
-  .card-desc {
-    font-size: 13px;
-    line-height: 1.45;
-    color: #a8afb9;
-    margin-bottom: 14px;
-  }
-
-  .card-footer {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-  }
-
-  .map-link {
-    flex: 1;
+  .card-desc { font-size: 13px; color: var(--muted); line-height: 1.45; margin-bottom: 10px; }
+  .btn-map {
     display: block;
+    width: 100%;
     text-align: center;
-    background: rgba(255, 255, 255, 0.08);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    color: #ffffff;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border);
+    color: #fff;
     text-decoration: none;
     font-size: 12px;
     font-weight: 700;
-    padding: 10px 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.6px;
-    transition: background 0.2s;
+    padding: 9px;
+    letter-spacing: 0.5px;
   }
-
-  .map-link:active {
-    background: rgba(235, 237, 240, 0.92);
-    color: #0b0c0e;
-  }
-
-  .card-admin-btns {
-    display: flex;
-    gap: 6px;
-    width: 100%;
-    margin-top: 8px;
-  }
-
-  .btn-del {
-    background: rgba(42, 24, 27, 0.75);
-    border: 1px solid rgba(220, 100, 100, 0.35);
-    color: #f0a8a8;
+  .admin-actions { display: flex; gap: 8px; margin-top: 8px; }
+  .btn-edit, .btn-del {
+    flex: 1;
+    padding: 7px;
     font-size: 11px;
     font-weight: 700;
-    padding: 7px 10px;
     cursor: pointer;
-    text-transform: uppercase;
+    border: 1px solid var(--border);
+    background: rgba(0,0,0,0.4);
+    color: #fff;
   }
-
-  /* Полупрозрачное модальное окно */
-  .modal-bg {
+  .btn-del { border-color: rgba(239, 68, 68, 0.5); color: #fca5a5; }
+  .admin-bar {
+    display: none;
+    background: var(--panel);
+    border: 1px solid #9ca3af;
+    padding: 10px;
+    margin-bottom: 12px;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .admin-bar.show { display: flex; }
+  .admin-bar button {
+    flex: 1;
+    min-width: 130px;
+    background: #f3f4f6;
+    color: #0b0c0e;
+    border: none;
+    padding: 8px;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .modal {
     display: none;
     position: fixed;
-    top: 0; left: 0; right: 0; bottom: 0;
-    background: rgba(5, 6, 8, 0.78);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-    z-index: 200;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 999;
+    padding: 16px;
     align-items: center;
     justify-content: center;
+  }
+  .modal.show { display: flex; }
+  .modal-box {
+    background: #16181d;
+    border: 1px solid var(--border);
+    width: 100%;
+    max-width: 420px;
     padding: 16px;
   }
-  .modal-bg.visible {
-    display: flex;
-  }
-  .modal-box {
+  .modal-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; }
+  .field { margin-bottom: 10px; }
+  .field label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .field input, .field select, .field textarea {
     width: 100%;
-    max-width: 360px;
-    background: rgba(22, 25, 31, 0.88);
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    padding: 18px;
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.7);
-  }
-  .modal-title {
-    font-size: 14px;
-    font-weight: 800;
-    text-transform: uppercase;
-    margin-bottom: 12px;
-    color: #ffffff;
-  }
-  .modal-btns {
-    display: flex;
-    gap: 8px;
-    margin-top: 12px;
-  }
-
-  .empty-msg {
-    text-align: center;
-    padding: 36px 16px;
-    background: rgba(22, 25, 31, 0.62);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #9ca3af;
+    background: #0b0c0e;
+    border: 1px solid var(--border);
+    color: #fff;
+    padding: 8px;
     font-size: 13px;
   }
+  .modal-btns { display: flex; gap: 8px; margin-top: 12px; }
+  .modal-btns button {
+    flex: 1;
+    padding: 9px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    border: 1px solid var(--border);
+  }
+  .btn-save { background: #f3f4f6; color: #000; }
+  .btn-cancel { background: transparent; color: #fff; }
 </style>
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-badge">☢ БУНКЕР 36</div>
-      <div class="brand-city">ВОРОНЕЖ</div>
-    </div>
-    <button class="admin-btn" id="adminToggleBtn" onclick="handleAdminClick()">🔒 АДМИН</button>
-  </header>
+<header>
+  <div class="logo-wrap">
+    <div class="logo-badge">☢ БУНКЕР 36</div>
+    <div class="logo-city">ВОРОНЕЖ</div>
+  </div>
+  <button class="btn-admin" id="adminToggleBtn">🔒 АДМИН</button>
+</header>
 
-  <main class="container">
-    <!-- Панель поиска и фильтров -->
-    <section class="controls-panel">
-      <input type="text" id="searchInput" class="search-input" placeholder="Поиск по названию, улице или описанию..." oninput="renderPlaces()">
-      <div class="filters" id="filtersBox">
-        <button class="filter-btn active" onclick="setCategory('all', this)">Все точки</button>
-        <button class="filter-btn" onclick="setCategory('rock', this)">Рок-клубы</button>
-        <button class="filter-btn" onclick="setCategory('pub', this)">Пабы и бары</button>
-        <button class="filter-btn" onclick="setCategory('stage', this)">Площадки</button>
-      </div>
-    </section>
+<div class="container">
+  <div class="admin-bar" id="adminBar">
+    <button id="addPlaceBtn">+ ДОБАВИТЬ ТОЧКУ</button>
+    <button id="changePassBtn">🔑 СМЕНИТЬ ПАРОЛЬ</button>
+    <button id="exportBtn">💾 СКАЧАТЬ HTML</button>
+  </div>
 
-    <div class="stats-bar">
-      <span id="countLabel">НАЙДЕНО ТОЧЕК: 12</span>
-      <span>СЕКТОР: ВОРОНЕЖ</span>
-    </div>
-
-    <!-- Админ-панель -->
-    <section class="admin-panel" id="adminPanel">
-      <div class="admin-title">☢ Терминал управления базой Бункер 36</div>
-      <div class="admin-actions">
-        <button class="btn-light" onclick="openForm()">+ Добавить точку</button>
-        <button class="btn-steel" onclick="changePassword()">🔑 Сменить пароль</button>
-        <button class="btn-steel" onclick="downloadUpdatedHtml()">💾 Скачать HTML</button>
-        <button class="btn-steel" onclick="logoutAdmin()">Выйти</button>
-      </div>
-
-      <div id="editFormBox" style="display:none; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12);">
-        <input type="hidden" id="editId">
-        <div class="form-grid">
-          <input type="text" id="fName" class="form-input" placeholder="Название заведения (например: Рок-клуб 12)">
-          <select id="fCat" class="form-select">
-            <option value="rock">Рок-клуб</option>
-            <option value="pub">Паб / Бар</option>
-            <option value="stage">Концертная площадка</option>
-          </select>
-          <input type="text" id="fAddr" class="form-input" placeholder="Адрес (например: ул. Кирова, 5)">
-          <input type="text" id="fImg" class="form-input" placeholder="Ссылка на фото (необязательно)">
-          <textarea id="fDesc" class="form-textarea" placeholder="Короткое описание атмосферы и музыки"></textarea>
-          <div style="display:flex; gap:8px;">
-            <button class="btn-light" style="flex:1;" onclick="savePlace()">Сохранить</button>
-            <button class="btn-steel" onclick="closeForm()">Отмена</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Список карточек -->
-    <section class="cards-list" id="cardsList"></section>
-  </main>
-
-  <!-- Модальное окно ввода пароля -->
-  <div class="modal-bg" id="passModal">
-    <div class="modal-box">
-      <div class="modal-title">☢ Введите код доступа</div>
-      <input type="password" id="passInput" class="form-input" placeholder="Пароль администратора">
-      <div id="passError" style="color:#f0a8a8; font-size:12px; margin-top:6px; display:none;">Неверный код доступа</div>
-      <div class="modal-btns">
-        <button class="btn-light" style="flex:1;" onclick="submitPassword()">Войти</button>
-        <button class="btn-steel" onclick="closePassModal()">Закрыть</button>
-      </div>
+  <div class="controls">
+    <input type="text" class="search" id="searchInput" placeholder="Поиск по названию или улице...">
+    <div class="filters">
+      <button class="filter-btn active" data-cat="all">ВСЕ ТОЧКИ</button>
+      <button class="filter-btn" data-cat="rock">РОК-КЛУБЫ</button>
+      <button class="filter-btn" data-cat="pub">ПАБЫ И БАРЫ</button>
+      <button class="filter-btn" data-cat="stage">ПЛОЩАДКИ</button>
     </div>
   </div>
 
-<script id="app-data-script">
-var ADMIN_PASS = "bunker36";
+  <div class="meta-bar">
+    <span id="countLabel">НАЙДЕНО ТОЧЕК: 12</span>
+    <span>VRN // 36 RUS</span>
+  </div>
 
-var INITIAL_PLACES = [
-  {
-    id: 1,
-    name: "Рок-клуб 12",
-    cat: "rock",
-    addr: "ул. Космонавта Комарова, 1А",
-    img: "",
-    desc: "Легендарная андерграундная площадка Воронежа для громких рок-концертов, слэма и панк-гигов."
-  },
-  {
-    id: 2,
-    name: "The Last of Vavilone",
-    cat: "rock",
-    addr: "ул. Кирова, 5",
-    img: "",
-    desc: "Атмосферный рок-бар в самом центре города: живая музыка, гитарные вечера и крафт."
-  },
-  {
-    id: 3,
-    name: "Мама Анархия",
-    cat: "rock",
-    addr: "ул. Платонова, 25",
-    img: "",
-    desc: "Неформальный панк-рок паб со своей тусовкой, тяжелой музыкой и правильной атмосферой."
-  },
-  {
-    id: 4,
-    name: "Diesel Bar",
-    cat: "pub",
-    addr: "ул. Генерала Лизюкова, 4",
-    img: "",
-    desc: "Брутальный бар в Северном районе с рок-музыкой, сытной кухней и духом байкерской свободы."
-  },
-  {
-    id: 5,
-    name: "Liverpool Pub",
-    cat: "pub",
-    addr: "ул. Куколкина, 33А/2",
-    img: "",
-    desc: "Классический британский паб с трибьют-концертами, кавер-группами и большим выбором пенного."
-  },
-  {
-    id: 6,
-    name: "Клуб Сто ручьев",
-    cat: "stage",
-    addr: "ул. Кирова, 5",
-    img: "",
-    desc: "Одна из старейших концертных и клубных площадок города с регулярными привозами рок-групп."
-  },
-  {
-    id: 7,
-    name: "AURA",
-    cat: "stage",
-    addr: "просп. Революции, 56",
-    img: "",
-    desc: "Крупный клуб и концерт-холл в центре Воронежа для масштабных выступлений и фестивалей."
-  },
-  {
-    id: 8,
-    name: "Arena Hall",
-    cat: "stage",
-    addr: "Московский просп., 9",
-    img: "",
-    desc: "Концертная арена для больших рок- и метал-шоу с мощным звуком и световым оформлением."
-  },
-  {
-    id: 9,
-    name: "МТС Live Холл",
-    cat: "stage",
-    addr: "пос. Солнечный, ул. Парковая, 3 (Град)",
-    img: "",
-    desc: "Главная многотысячная площадка региона для стадионных рок-легенд и крупных туров."
-  },
-  {
-    id: 10,
-    name: "Гриль-бар Понеслось",
-    cat: "pub",
-    addr: "ул. Пушкинская, 5",
-    img: "",
-    desc: "Шумный бар в центре с живыми выступлениями, грилем и активной ночной жизнью."
-  },
-  {
-    id: 11,
-    name: "Barak O Mama",
-    cat: "pub",
-    addr: "просп. Революции, 35",
-    img: "",
-    desc: "Культовый бар на проспекте Революции с танцполом, вечеринками и живой музыкой."
-  },
-  {
-    id: 12,
-    name: "Station Mir",
-    cat: "stage",
-    addr: "ул. Генерала Лизюкова, 4",
-    img: "",
-    desc: "Независимая творческая площадка для андерграундных концертов, квартирников и джемов."
-  }
-];
+  <div class="list" id="placesList"></div>
+</div>
+
+<!-- Окно пароля -->
+<div class="modal" id="passModal">
+  <div class="modal-box">
+    <div class="modal-title">ДОСТУП В ТЕРМИНАЛ АДМИНА</div>
+    <div class="field">
+      <label>ВВЕДИТЕ ПАРОЛЬ</label>
+      <input type="password" id="passInput" placeholder="Пароль...">
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" id="closePassModal">ОТМЕНА</button>
+      <button class="btn-save" id="submitPassBtn">ВОЙТИ</button>
+    </div>
+  </div>
+</div>
+
+<!-- Окно редактирования / добавления -->
+<div class="modal" id="editModal">
+  <div class="modal-box">
+    <div class="modal-title" id="editModalTitle">РЕДАКТИРОВАНИЕ ТОЧКИ</div>
+    <input type="hidden" id="editId">
+    <div class="field">
+      <label>НАЗВАНИЕ ЗАВЕДЕНИЯ</label>
+      <input type="text" id="editName">
+    </div>
+    <div class="field">
+      <label>КАТЕГОРИЯ</label>
+      <select id="editCat">
+        <option value="rock">РОК-КЛУБ</option>
+        <option value="pub">ПАБ / БАР</option>
+        <option value="stage">ПЛОЩАДКА</option>
+      </select>
+    </div>
+    <div class="field">
+      <label>АДРЕС В ВОРОНЕЖЕ</label>
+      <input type="text" id="editAddr">
+    </div>
+    <div class="field">
+      <label>ФОТО С ТЕЛЕФОНА (ИЛИ ОСТАВЬТЕ ТЕКУЩЕЕ)</label>
+      <input type="file" id="editFile" accept="image/*">
+    </div>
+    <div class="field">
+      <label>ОПИСАНИЕ</label>
+      <textarea id="editDesc" rows="3"></textarea>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" id="closeEditModal">ОТМЕНА</button>
+      <button class="btn-save" id="savePlaceBtn">СОХРАНИТЬ</button>
+    </div>
+  </div>
+</div>
+
+<script id="app-data" type="application/json">
+{
+  "pass": "bunker36",
+  "places": [
+    {
+      "id": 1,
+      "name": "Рок-клуб 12",
+      "cat": "rock",
+      "addr": "ул. Космонавта Комарова, 1А",
+      "desc": "Легендарная андерграундная площадка Воронежа для громких рок-концертов, слэма и панк-гигов.",
+      "img": ""
+    },
+    {
+      "id": 2,
+      "name": "The Last of Vavilone",
+      "cat": "rock",
+      "addr": "ул. Кирова, 5",
+      "desc": "Атмосферный рок-бар в центре города: живая музыка, гитарные вечера и крафт.",
+      "img": ""
+    },
+    {
+      "id": 3,
+      "name": "Мама Анархия",
+      "cat": "rock",
+      "addr": "ул. Платонова, 25",
+      "desc": "Неформальный панк-рок паб со своей тусовкой, тяжелой музыкой и драйвом.",
+      "img": ""
+    },
+    {
+      "id": 4,
+      "name": "Diesel Bar",
+      "cat": "pub",
+      "addr": "ул. Генерала Лизюкова, 4",
+      "desc": "Брутальный бар в Северном районе с рок-музыкой, сытной кухней и духом свободы.",
+      "img": ""
+    },
+    {
+      "id": 5,
+      "name": "Liverpool Pub",
+      "cat": "pub",
+      "addr": "ул. Куколкина, 33А/2",
+      "desc": "Классический британский паб с трибьют-концертами, кавер-группами и большим выбором пенного.",
+      "img": ""
+    },
+    {
+      "id": 6,
+      "name": "Клуб Сто ручьёв",
+      "cat": "stage",
+      "addr": "ул. Кирова, 5",
+      "desc": "Одна из старейших концертных и клубных площадок города с регулярными привозами групп.",
+      "img": ""
+    },
+    {
+      "id": 7,
+      "name": "Клуб AURA",
+      "cat": "stage",
+      "addr": "просп. Революции, 56",
+      "desc": "Крупный клуб и концертная площадка в центре города для масштабных выступлений и фестивалей.",
+      "img": ""
+    },
+    {
+      "id": 8,
+      "name": "Arena Hall",
+      "cat": "stage",
+      "addr": "Московский просп., 9",
+      "desc": "Концертная арена для больших рок- и метал-шоу с мощным звуком и световым шоу.",
+      "img": ""
+    },
+    {
+      "id": 9,
+      "name": "МТС Live Холл",
+      "cat": "stage",
+      "addr": "пос. Солнечный, ул. Парковая, 3 (Сити-парк Град)",
+      "desc": "Главная многотысячная площадка региона для стадионных рок-легенд и крупных туров.",
+      "img": ""
+    },
+    {
+      "id": 10,
+      "name": "Гриль-бар Понеслось",
+      "cat": "pub",
+      "addr": "ул. Пушкинская, 5",
+      "desc": "Шумный бар в центре с живыми выступлениями, грилем и активной ночной жизнью.",
+      "img": ""
+    },
+    {
+      "id": 11,
+      "name": "Barak O Mama",
+      "cat": "pub",
+      "addr": "просп. Революции, 35",
+      "desc": "Культовый бар на проспекте Революции с танцполом, вечеринками и живой музыкой.",
+      "img": ""
+    },
+    {
+      "id": 12,
+      "name": "Station Mir",
+      "cat": "stage",
+      "addr": "ул. Генерала Лизюкова, 4",
+      "desc": "Независимая творческая площадка для андерграундных концертов, квартирников и джемов.",
+      "img": ""
+    }
+  ]
+}
 </script>
 
 <script>
-var STORAGE_KEY = "bunker36_vrn_places_v3";
-var PASS_KEY = "bunker36_vrn_pass_v3";
-var places = [];
-var currentCat = "all";
-var isAdmin = false;
+(function() {
+  var rawData = JSON.parse(document.getElementById("app-data").textContent);
+  var adminPass = rawData.pass || "bunker36";
+  var places = rawData.places || [];
+  var isAdmin = false;
+  var currentCat = "all";
+  var pendingImgData = "";
 
-function loadState() {
-  try {
-    var savedPass = localStorage.getItem(PASS_KEY);
-    if (savedPass) ADMIN_PASS = savedPass;
-    var savedPlaces = localStorage.getItem(STORAGE_KEY);
-    if (savedPlaces) {
-      places = JSON.parse(savedPlaces);
-    } else {
-      places = INITIAL_PLACES.slice();
-    }
-  } catch (e) {
-    places = INITIAL_PLACES.slice();
-  }
-}
+  var catNames = {
+    rock: "РОК-КЛУБ",
+    pub: "ПАБ / БАР",
+    stage: "ПЛОЩАДКА"
+  };
 
-function saveState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(places));
-    localStorage.setItem(PASS_KEY, ADMIN_PASS);
-  } catch (e) {}
-}
-
-function getCatTitle(cat) {
-  if (cat === "rock") return "РОК-КЛУБ";
-  if (cat === "pub") return "ПАБ / БАР";
-  return "ПЛОЩАДКА";
-}
-
-function setCategory(cat, btn) {
-  currentCat = cat;
-  var btns = document.querySelectorAll(".filter-btn");
-  for (var i = 0; i < btns.length; i++) {
-    btns[i].classList.remove("active");
-  }
-  btn.classList.add("active");
-  renderPlaces();
-}
-
-function escapeHtml(str) {
-  if (!str) return "";
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function buildFallbackSvg(title, catLabel) {
-  var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="240" viewBox="0 0 600 240">' +
-    '<rect width="600" height="240" fill="#101216"/>' +
-    '<rect x="14" y="14" width="572" height="212" fill="none" stroke="#2c313a" stroke-width="2"/>' +
-    '<text x="300" y="102" fill="#d1d5db" font-family="sans-serif" font-size="14" font-weight="bold" letter-spacing="2" text-anchor="middle">☢ БУНКЕР 36 // ' + catLabel + '</text>' +
-    '<text x="300" y="138" fill="#8b929e" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle">' + title + '</text>' +
-    '</svg>';
-  return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
-}
-
-function renderPlaces() {
-  var query = document.getElementById("searchInput").value.toLowerCase().trim();
-  var listEl = document.getElementById("cardsList");
-  var countEl = document.getElementById("countLabel");
-
-  var filtered = [];
-  for (var i = 0; i < places.length; i++) {
-    var p = places[i];
-    var matchCat = (currentCat === "all") || (p.cat === currentCat);
-    var text = (p.name + " " + p.addr + " " + p.desc).toLowerCase();
-    var matchQuery = !query || text.indexOf(query) !== -1;
-    if (matchCat && matchQuery) {
-      filtered.push(p);
-    }
+  function makeFallbackSvg(title, catLabel) {
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">' +
+      '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+      '<stop offset="0%" stop-color="#181a20"/><stop offset="100%" stop-color="#0b0c0e"/>' +
+      '</linearGradient></defs>' +
+      '<rect width="800" height="360" fill="url(#g)"/>' +
+      '<rect x="16" y="16" width="768" height="328" fill="none" stroke="#374151" stroke-width="2"/>' +
+      '<text x="400" y="145" fill="#9ca3af" font-family="sans-serif" font-size="18" font-weight="bold" text-anchor="middle" letter-spacing="3">☢ БУНКЕР 36 // ' + catLabel + '</text>' +
+      '<text x="400" y="198" fill="#f3f4f6" font-family="sans-serif" font-size="34" font-weight="900" text-anchor="middle">' + title + '</text>' +
+      '</svg>';
+    return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
   }
 
-  countEl.textContent = "НАЙДЕНО ТОЧЕК: " + filtered.length;
+  function render() {
+    var q = document.getElementById("searchInput").value.toLowerCase().trim();
+    var listEl = document.getElementById("placesList");
+    listEl.innerHTML = "";
 
-  if (filtered.length === 0) {
-    listEl.innerHTML = '<div class="empty-msg">По вашему запросу точек в секторе Воронеж не найдено.</div>';
-    return;
-  }
+    var filtered = places.filter(function(p) {
+      var okCat = (currentCat === "all") || (p.cat === currentCat);
+      var okText = p.name.toLowerCase().indexOf(q) !== -1 ||
+                   p.addr.toLowerCase().indexOf(q) !== -1 ||
+                   p.desc.toLowerCase().indexOf(q) !== -1;
+      return okCat && okText;
+    });
 
-  var html = "";
-  for (var j = 0; j < filtered.length; j++) {
-    var item = filtered[j];
-    var catLabel = getCatTitle(item.cat);
-    var safeName = escapeHtml(item.name);
-    var safeAddr = escapeHtml(item.addr);
-    var safeDesc = escapeHtml(item.desc);
-    var imgSrc = item.img && item.img.trim() !== "" ? escapeHtml(item.img.trim()) : buildFallbackSvg(safeName, catLabel);
-    var mapUrl = "https://yandex.ru/maps/?text=" + encodeURIComponent("Воронеж, " + item.addr + " " + item.name);
+    document.getElementById("countLabel").textContent = "НАЙДЕНО ТОЧЕК: " + filtered.length;
 
-    html += '<article class="card">';
-    html += '  <div class="card-cover">';
-    html += '    <span class="card-tag">' + catLabel + '</span>';
-    html += '    <img src="' + imgSrc + '" alt="' + safeName + '">';
-    html += '  </div>';
-    html += '  <div class="card-body">';
-    html += '    <div class="card-title">' + safeName + '</div>';
-    html += '    <div class="card-address">📍 ' + safeAddr + '</div>';
-    html += '    <div class="card-desc">' + safeDesc + '</div>';
-    html += '    <div class="card-footer">';
-    html += '      <a class="map-link" href="' + mapUrl + '" target="_blank" rel="noopener">Открыть в Яндекс.Картах ↗</a>';
-    if (isAdmin) {
-      html += '      <div class="card-admin-btns">';
-      html += '        <button class="btn-steel" style="flex:1;" onclick="editPlace(' + item.id + ')">✏️ Изменить</button>';
-      html += '        <button class="btn-del" onclick="deletePlace(' + item.id + ')">Удалить</button>';
-      html += '      </div>';
-    }
-    html += '    </div>';
-    html += '  </div>';
-    html += '</article>';
-  }
+    filtered.forEach(function(p) {
+      var card = document.createElement("div");
+      card.className = "card";
 
-  listEl.innerHTML = html;
-}
+      var imgBox = document.createElement("div");
+      imgBox.className = "card-img-box";
 
-/* Админка */
-function handleAdminClick() {
-  if (isAdmin) {
-    var panel = document.getElementById("adminPanel");
-    panel.classList.toggle("visible");
-  } else {
-    document.getElementById("passError").style.display = "none";
-    document.getElementById("passInput").value = "";
-    document.getElementById("passModal").classList.add("visible");
-  }
-}
+      var img = document.createElement("img");
+      var label = catNames[p.cat] || "ТОЧКА";
+      img.src = p.img ? p.img : makeFallbackSvg(p.name, label);
+      img.alt = p.name;
+      img.onerror = function() {
+        this.onerror = null;
+        this.src = makeFallbackSvg(p.name, label);
+      };
 
-function closePassModal() {
-  document.getElementById("passModal").classList.remove("visible");
-}
+      var tag = document.createElement("div");
+      tag.className = "card-tag";
+      tag.textContent = label;
 
-function submitPassword() {
-  var val = document.getElementById("passInput").value;
-  if (val === ADMIN_PASS) {
-    isAdmin = true;
-    closePassModal();
-    document.getElementById("adminToggleBtn").classList.add("active");
-    document.getElementById("adminToggleBtn").textContent = "🔓 АДМИН";
-    document.getElementById("adminPanel").classList.add("visible");
-    renderPlaces();
-  } else {
-    document.getElementById("passError").style.display = "block";
-  }
-}
+      imgBox.appendChild(img);
+      imgBox.appendChild(tag);
 
-function logoutAdmin() {
-  isAdmin = false;
-  document.getElementById("adminToggleBtn").classList.remove("active");
-  document.getElementById("adminToggleBtn").textContent = "🔒 АДМИН";
-  document.getElementById("adminPanel").classList.remove("visible");
-  closeForm();
-  renderPlaces();
-}
+      var body = document.createElement("div");
+      body.className = "card-body";
 
-function openForm() {
-  document.getElementById("editId").value = "";
-  document.getElementById("fName").value = "";
-  document.getElementById("fCat").value = "rock";
-  document.getElementById("fAddr").value = "";
-  document.getElementById("fImg").value = "";
-  document.getElementById("fDesc").value = "";
-  document.getElementById("editFormBox").style.display = "block";
-}
+      var title = document.createElement("div");
+      title.className = "card-title";
+      title.textContent = p.name;
 
-function closeForm() {
-  document.getElementById("editFormBox").style.display = "none";
-}
+      var addr = document.createElement("div");
+      addr.className = "card-addr";
+      addr.textContent = "📍 " + p.addr;
 
-function editPlace(id) {
-  for (var i = 0; i < places.length; i++) {
-    if (places[i].id === id) {
-      var p = places[i];
-      document.getElementById("editId").value = p.id;
-      document.getElementById("fName").value = p.name;
-      document.getElementById("fCat").value = p.cat;
-      document.getElementById("fAddr").value = p.addr;
-      document.getElementById("fImg").value = p.img || "";
-      document.getElementById("fDesc").value = p.desc;
-      document.getElementById("editFormBox").style.display = "block";
-      document.getElementById("adminPanel").scrollIntoView({ behavior: "smooth" });
-      break;
-    }
-  }
-}
+      var desc = document.createElement("div");
+      desc.className = "card-desc";
+      desc.textContent = p.desc;
 
-function savePlace() {
-  var idVal = document.getElementById("editId").value;
-  var name = document.getElementById("fName").value.trim();
-  var cat = document.getElementById("fCat").value;
-  var addr = document.getElementById("fAddr").value.trim();
-  var img = document.getElementById("fImg").value.trim();
-  var desc = document.getElementById("fDesc").value.trim();
+      var mapBtn = document.createElement("a");
+      mapBtn.className = "btn-map";
+      mapBtn.target = "_blank";
+      mapBtn.rel = "noopener";
+      mapBtn.href = "https://yandex.ru/maps/?text=" + encodeURIComponent("Воронеж " + p.addr + " " + p.name);
+      mapBtn.textContent = "ОТКРЫТЬ В ЯНДЕКС.КАРТАХ ↗";
 
-  if (!name || !addr) {
-    alert("Укажите название и адрес заведения!");
-    return;
-  }
+      body.appendChild(title);
+      body.appendChild(addr);
+      body.appendChild(desc);
+      body.appendChild(mapBtn);
 
-  if (idVal) {
-    var numId = Number(idVal);
-    for (var i = 0; i < places.length; i++) {
-      if (places[i].id === numId) {
-        places[i].name = name;
-        places[i].cat = cat;
-        places[i].addr = addr;
-        places[i].img = img;
-        places[i].desc = desc;
-        break;
+      if (isAdmin) {
+        var actions = document.createElement("div");
+        actions.className = "admin-actions";
+
+        var editBtn = document.createElement("button");
+        editBtn.className = "btn-edit";
+        editBtn.textContent = "✏️ ИЗМЕНИТЬ / ФОТО";
+        editBtn.onclick = function() { openEdit(p.id); };
+
+        var delBtn = document.createElement("button");
+        delBtn.className = "btn-del";
+        delBtn.textContent = "УДАЛИТЬ";
+        delBtn.onclick = function() {
+          if (confirm("Удалить " + p.name + "?")) {
+            places = places.filter(function(item) { return item.id !== p.id; });
+            render();
+          }
+        };
+
+        actions.appendChild(editBtn);
+        actions.appendChild(delBtn);
+        body.appendChild(actions);
       }
-    }
-  } else {
-    var newId = Date.now();
-    places.unshift({
-      id: newId,
-      name: name,
-      cat: cat,
-      addr: addr,
-      img: img,
-      desc: desc
+
+      card.appendChild(imgBox);
+      card.appendChild(body);
+      listEl.appendChild(card);
     });
   }
 
-  saveState();
-  closeForm();
-  renderPlaces();
-}
+  // Фильтры
+  var filterBtns = document.querySelectorAll(".filter-btn");
+  filterBtns.forEach(function(btn) {
+    btn.onclick = function() {
+      filterBtns.forEach(function(b) { b.classList.remove("active"); });
+      btn.classList.add("active");
+      currentCat = btn.getAttribute("data-cat");
+      render();
+    };
+  });
 
-function deletePlace(id) {
-  if (!confirm("Удалить это заведение из списка?")) return;
-  var next = [];
-  for (var i = 0; i < places.length; i++) {
-    if (places[i].id !== id) next.push(places[i]);
+  document.getElementById("searchInput").oninput = render;
+
+  // Вход в админку
+  document.getElementById("adminToggleBtn").onclick = function() {
+    if (isAdmin) {
+      isAdmin = false;
+      document.getElementById("adminBar").classList.remove("show");
+      this.textContent = "🔒 АДМИН";
+      render();
+    } else {
+      document.getElementById("passInput").value = "";
+      document.getElementById("passModal").classList.add("show");
+    }
+  };
+
+  document.getElementById("closePassModal").onclick = function() {
+    document.getElementById("passModal").classList.remove("show");
+  };
+
+  document.getElementById("submitPassBtn").onclick = function() {
+    var val = document.getElementById("passInput").value;
+    if (val === adminPass) {
+      isAdmin = true;
+      document.getElementById("passModal").classList.remove("show");
+      document.getElementById("adminBar").classList.add("show");
+      document.getElementById("adminToggleBtn").textContent = "🔓 ВЫЙТИ";
+      render();
+    } else {
+      alert("Неверный пароль!");
+    }
+  };
+
+  // Смена пароля
+  document.getElementById("changePassBtn").onclick = function() {
+    var np = prompt("Введите новый пароль администратора:", adminPass);
+    if (np && np.trim().length > 0) {
+      adminPass = np.trim();
+      alert("Пароль изменён! Не забудьте нажать «СКАЧАТЬ HTML» для сохранения.");
+    }
+  };
+
+  // Добавление / редактирование
+  function openEdit(id) {
+    pendingImgData = "";
+    document.getElementById("editFile").value = "";
+    if (id === null) {
+      document.getElementById("editModalTitle").textContent = "НОВАЯ ТОЧКА";
+      document.getElementById("editId").value = "";
+      document.getElementById("editName").value = "";
+      document.getElementById("editCat").value = "rock";
+      document.getElementById("editAddr").value = "";
+      document.getElementById("editDesc").value = "";
+    } else {
+      var p = places.find(function(item) { return item.id === id; });
+      if (!p) return;
+      document.getElementById("editModalTitle").textContent = "ИЗМЕНИТЬ ТОЧКУ";
+      document.getElementById("editId").value = p.id;
+      document.getElementById("editName").value = p.name;
+      document.getElementById("editCat").value = p.cat;
+      document.getElementById("editAddr").value = p.addr;
+      document.getElementById("editDesc").value = p.desc;
+    }
+    document.getElementById("editModal").classList.add("show");
   }
-  places = next;
-  saveState();
-  renderPlaces();
-}
 
-function changePassword() {
-  var nextPass = prompt("Введите новый пароль администратора:", ADMIN_PASS);
-  if (nextPass && nextPass.trim().length >= 3) {
-    ADMIN_PASS = nextPass.trim();
-    saveState();
-    alert("Пароль изменён! Не забудьте нажать «Скачать HTML», чтобы сохранить его для сайта.");
-  }
-}
+  document.getElementById("addPlaceBtn").onclick = function() { openEdit(null); };
+  document.getElementById("closeEditModal").onclick = function() {
+    document.getElementById("editModal").classList.remove("show");
+  };
 
-function downloadUpdatedHtml() {
-  var docClone = document.documentElement.cloneNode(true);
-  var adminPanel = docClone.querySelector("#adminPanel");
-  if (adminPanel) adminPanel.classList.remove("visible");
-  var adminBtn = docClone.querySelector("#adminToggleBtn");
-  if (adminBtn) {
-    adminBtn.classList.remove("active");
-    adminBtn.textContent = "🔒 АДМИН";
-  }
-  var passModal = docClone.querySelector("#passModal");
-  if (passModal) passModal.classList.remove("visible");
-  var editBox = docClone.querySelector("#editFormBox");
-  if (editBox) editBox.style.display = "none";
+  // Сжатие фото с телефона
+  document.getElementById("editFile").onchange = function(e) {
+    var file = e.target.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function(ev) {
+      var img = new Image();
+      img.onload = function() {
+        var canvas = document.createElement("canvas");
+        var maxW = 720;
+        var scale = img.width > maxW ? (maxW / img.width) : 1;
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        var ctx = canvas.getContext("2d");
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        pendingImgData = canvas.toDataURL("image/jpeg", 0.78);
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  };
 
-  var dataScript = docClone.querySelector("#app-data-script");
-  if (dataScript) {
-    dataScript.textContent = "\nvar ADMIN_PASS = " + JSON.stringify(ADMIN_PASS) + ";\n\nvar INITIAL_PLACES = " + JSON.stringify(places, null, 2) + ";\n";
-  }
+  document.getElementById("savePlaceBtn").onclick = function() {
+    var idVal = document.getElementById("editId").value;
+    var name = document.getElementById("editName").value.trim();
+    var cat = document.getElementById("editCat").value;
+    var addr = document.getElementById("editAddr").value.trim();
+    var desc = document.getElementById("editDesc").value.trim();
 
-  var fullHtml = "<!DOCTYPE html>\n" + docClone.outerHTML;
-  var blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "index.html";
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-}
+    if (!name || !addr) {
+      alert("Укажите название и адрес!");
+      return;
+    }
 
-loadState();
-renderPlaces();
+    if (idVal === "") {
+      var newId = places.length ? Math.max.apply(null, places.map(function(x) { return x.id; })) + 1 : 1;
+      places.unshift({
+        id: newId,
+        name: name,
+        cat: cat,
+        addr: addr,
+        desc: desc,
+        img: pendingImgData
+      });
+    } else {
+      var numId = parseInt(idVal, 10);
+      places.forEach(function(p) {
+        if (p.id === numId) {
+          p.name = name;
+          p.cat = cat;
+          p.addr = addr;
+          p.desc = desc;
+          if (pendingImgData) p.img = pendingImgData;
+        }
+      });
+    }
+
+    document.getElementById("editModal").classList.remove("show");
+    render();
+  };
+
+  // Экспорт обновлённого index.html
+  document.getElementById("exportBtn").onclick = function() {
+    var dataEl = document.getElementById("app-data");
+    dataEl.textContent = JSON.stringify({ pass: adminPass, places: places }, null, 2);
+
+    var clone = document.documentElement.cloneNode(true);
+    clone.querySelector("#placesList").innerHTML = "";
+    clone.querySelector("#adminBar").classList.remove("show");
+    clone.querySelector("#adminToggleBtn").textContent = "🔒 АДМИН";
+    clone.querySelector("#passModal").classList.remove("show");
+    clone.querySelector("#editModal").classList.remove("show");
+
+    var fullHtml = "<!DOCTYPE html>\n" + clone.outerHTML;
+    var blob = new Blob([fullHtml], { type: "text/html;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "index.html";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  };
+
+  render();
+})();
 </script>
 </body>
 </html>
